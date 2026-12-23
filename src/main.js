@@ -2,8 +2,6 @@ import './style.css';
 import built from 'virtual:content';
 import { renderPage, mergeContent, fingerprint } from './render.js';
 
-const URL_ = import.meta.env.VITE_SUPABASE_URL;
-const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const root = document.documentElement;
 const app = document.getElementById('app');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,8 +42,8 @@ app.addEventListener('click', (e) => {
 });
 
 async function newest() {
-  const r = await fetch(`${URL_}/rest/v1/site_content?select=key,data`, { headers: { apikey: KEY } });
-  if (!r.ok) throw new Error(`content ${r.status}`);
+  const r = await fetch('/api/content');
+  if (!r.ok || !/json/.test(r.headers.get('content-type'))) throw new Error(`content ${r.status}`);
   return mergeContent(built, await r.json());
 }
 
@@ -54,7 +52,7 @@ if (location.search === '?preview' && localStorage.getItem('preview')) {
   app.innerHTML = renderPage(JSON.parse(localStorage.getItem('preview')));
   document.title = `Preview | ${document.title}`;
   reveal();
-} else if (URL_ && KEY) {
+} else if (import.meta.env.PROD) {
   // Hold the page for a moment so visitors don't see old content swap to new.
   root.classList.add('waiting');
   const show = () => root.classList.remove('waiting');

@@ -3,8 +3,8 @@
 Personal site with a private dashboard at `/admin/`.
 
 - Static page built with Vite. It is complete without JavaScript.
-- Content comes from Supabase when connected, otherwise from `content/content.json`.
-- Only the owner can edit: row level security in `supabase/schema.sql`.
+- Saved content and uploads live in Netlify Blobs. Until something is saved, the page uses `content/content.json`.
+- Only the owner can edit: a password kept in Netlify, checked on the server.
 
 ## Run it
 
@@ -12,6 +12,8 @@ Personal site with a private dashboard at `/admin/`.
 npm install
 npm run dev
 ```
+
+The dashboard opens locally in a trial view. Saving works on the live site.
 
 Setup steps in Arabic: [SETUP.md](SETUP.md)
 
@@ -21,6 +23,6 @@ Setup steps in Arabic: [SETUP.md](SETUP.md)
 | `src/style.css` | Colours, layout and motion |
 | `admin/schema.js` | The fields the dashboard can edit |
 | `content/content.json` | Built-in content |
-| `supabase/schema.sql` | Tables, permissions and file storage |
+| `netlify/functions/` | Sign-in, saving, uploads and serving pictures |
 
 Fonts: Bricolage Grotesque and Inter, SIL Open Font License.
