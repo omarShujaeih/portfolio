@@ -34,7 +34,7 @@ export const SECTIONS = [
       t('headline2', 'Headline, second line'),
       t('headlineAccent', 'Headline, red word'),
       area('intro', 'Introduction'),
-      { key: 'cv', label: 'CV', type: 'pdf', hint: 'PDF, up to 5 MB. Leave empty to hide the button.' },
+      { key: 'cv', label: 'CV', type: 'pdf', hint: 'PDF, up to 4 MB. Leave empty to hide the button.' },
       t('email', 'Email'),
       t('phone', 'Phone'),
       url('whatsapp', 'WhatsApp link'),

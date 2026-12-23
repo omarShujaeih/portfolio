@@ -1,12 +1,8 @@
 import './admin.css';
 import seed from '../content/content.json';
-import { createClient } from '@supabase/supabase-js';
 import { mergeContent, fingerprint } from '../src/render.js';
 import { SECTIONS } from './schema.js';
 
-const URL_ = import.meta.env.VITE_SUPABASE_URL;
-const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-const db = URL_ && KEY ? createClient(URL_, KEY) : null;
 const root = document.getElementById('root');
 
 let content = structuredClone(seed);
@@ -16,6 +12,16 @@ let openItem = null;
 let demo = false;
 let busy = false;
 let ids = 0;
+
+/* ---------- talking to the site ---------- */
+async function api(path, options = {}) {
+  let r;
+  try { r = await fetch(`/api/${path}`, options); } catch { throw new Error('No connection. Check the internet and try again.'); }
+  if (!/json/.test(r.headers.get('content-type') || '')) throw Object.assign(new Error(`The site did not answer (${r.status}).`), { missing: true });
+  const body = await r.json();
+  if (!r.ok) throw Object.assign(new Error(body.error === 'signed-out' ? 'Your session ended. Open the dashboard in a new tab, sign in, then try again here.' : body.error), { status: r.status });
+  return body;
+}
 
 /* ---------- small helpers ---------- */
 function h(tag, props = {}, ...kids) {
@@ -74,19 +80,14 @@ async function shrink(file, width) {
   return blob;
 }
 
-async function upload(blob, folder) {
-  if (blob.size > 5 * 1024 * 1024) throw new Error('This file is larger than 5 MB. Choose a smaller one.');
+async function upload(blob) {
+  if (blob.size > 4 * 1024 * 1024) throw new Error('This file is larger than 4 MB. Choose a smaller one.');
   if (demo) return URL.createObjectURL(blob);
-  const ending = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' }[blob.type];
-  if (!ending) throw new Error('This type of file is not supported.');
-  const path = `${folder}/${crypto.randomUUID()}.${ending}`;
-  const { error } = await db.storage.from('media').upload(path, blob, { contentType: blob.type, cacheControl: '31536000' });
-  if (error) throw new Error(`The upload did not go through: ${error.message}`);
-  return db.storage.from('media').getPublicUrl(path).data.publicUrl;
+  return (await api('upload', { method: 'POST', body: blob })).url;
 }
 
 /* ---------- fields ---------- */
-function field(f, obj, redraw, folder) {
+function field(f, obj, redraw) {
   if (f.when && !f.when(obj)) return null;
   const id = `f${++ids}`;
   const change = (v) => { obj[f.key] = v; bar(); };
@@ -117,7 +118,7 @@ function field(f, obj, redraw, folder) {
           pick.textContent = 'Uploading…';
           try {
             if (pdf && file.type !== 'application/pdf') throw new Error('Choose a PDF file.');
-            change(await upload(pdf ? file : await shrink(file, f.width || 1600), folder));
+            change(await upload(pdf ? file : await shrink(file, f.width || 1600)));
             redraw();
           } catch (err) { note.textContent = err.message; pick.textContent = value ? 'Replace' : 'Choose file'; }
         },
@@ -138,7 +139,7 @@ function field(f, obj, redraw, folder) {
           const files = [...e.target.files].slice(0, f.max - all.length);
           pick.textContent = 'Uploading…';
           try {
-            for (const file of files) all.push(await upload(await shrink(file, f.width), folder));
+            for (const file of files) all.push(await upload(await shrink(file, f.width)));
           } catch (err) { note.textContent = err.message; }
           change(all);
           if (note.textContent) pick.textContent = 'Add screens'; else redraw();
@@ -153,7 +154,7 @@ function field(f, obj, redraw, folder) {
     case 'rows': {
       const all = (obj[f.key] ??= []);
       return h('fieldset', { class: 'field rows' }, h('legend', {}, f.label),
-        all.map((row, i) => h('div', { class: 'row' }, f.fields.map((x) => field(x, row, redraw, folder)),
+        all.map((row, i) => h('div', { class: 'row' }, f.fields.map((x) => field(x, row, redraw)),
           h('button', { type: 'button', class: 'icon', 'aria-label': `Delete ${f.one} ${i + 1}`, onclick: () => { all.splice(i, 1); bar(); redraw(); } }, icon(BIN)))),
         h('button', { type: 'button', class: 'btn quiet', onclick: () => { all.push(Object.fromEntries(f.fields.map((x) => [x.key, '']))); bar(); redraw(); } }, `Add ${f.one}`));
     }
@@ -173,15 +174,9 @@ function message(title, ...kids) {
   root.replaceChildren(h('main', { class: 'gate' }, h('div', { class: 'gate-card' }, h('h1', {}, title), ...kids)));
 }
 
-function setup() {
-  message('Connect the database first',
-    h('p', {}, 'The site works, but there is nowhere to save changes yet. Follow the steps in README.md, then add these two values in Netlify and deploy again:'),
-    h('pre', {}, 'VITE_SUPABASE_URL\nVITE_SUPABASE_ANON_KEY'),
-    h('button', { type: 'button', class: 'btn main', onclick: () => { demo = true; markSaved(SECTIONS.map((s) => s.key)); shell(); } }, 'Look around without saving'));
-}
+const tryOut = () => h('button', { type: 'button', class: 'btn main', onclick: () => { demo = true; markSaved(SECTIONS.map((s) => s.key)); shell(); } }, 'Look around without saving');
 
 function login(problem = '') {
-  const email = h('input', { id: 'email', type: 'email', autocomplete: 'username', required: true });
   const pass = h('input', { id: 'password', type: 'password', autocomplete: 'current-password', required: true });
   const error = h('p', { class: 'error', role: 'alert' }, problem);
   const go = h('button', { class: 'btn main' }, 'Sign in');
@@ -190,25 +185,35 @@ function login(problem = '') {
       e.preventDefault();
       error.textContent = '';
       go.disabled = true; go.textContent = 'Signing in…';
-      const { error: err } = await db.auth.signInWithPassword({ email: email.value.trim(), password: pass.value });
-      if (!err) return start();
-      go.disabled = false; go.textContent = 'Sign in';
-      error.textContent = /invalid/i.test(err.message) ? 'The email or password is not right.' : `Sign in did not work: ${err.message}`;
-      pass.select();
+      try {
+        await api('session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: pass.value }) });
+        return start();
+      } catch (err) {
+        go.disabled = false; go.textContent = 'Sign in';
+        error.textContent = err.message;
+        pass.select();
+      }
     },
-  }, h('div', { class: 'field' }, h('label', { htmlFor: 'email' }, 'Email'), email), h('div', { class: 'field' }, h('label', { htmlFor: 'password' }, 'Password'), pass), error, go));
+  }, h('input', { type: 'text', autocomplete: 'username', value: 'omar', hidden: true, readOnly: true }),
+  h('div', { class: 'field' }, h('label', { htmlFor: 'password' }, 'Password'), pass), error, go));
+  pass.focus();
 }
 
 async function start() {
   message('Loading…');
-  const { data: { session } } = await db.auth.getSession();
-  if (!session) return login();
-  const { data: ok, error } = await db.rpc('is_admin');
-  if (error) return message('The dashboard could not load', h('p', {}, error.message), h('button', { class: 'btn main', type: 'button', onclick: start }, 'Try again'));
-  if (!ok) { await db.auth.signOut(); return login('This account is not allowed to edit the site.'); }
-  const { data, error: failed } = await db.from('site_content').select('key,data');
-  if (failed) return message('The content could not load', h('p', {}, failed.message), h('button', { class: 'btn main', type: 'button', onclick: start }, 'Try again'));
-  content = mergeContent(seed, data);
+  try {
+    const state = await api('session');
+    if (!state.ready) {
+      return message('Choose a password first',
+        h('p', {}, 'In Netlify, open Environment variables, set ADMIN_PASSWORD to at least 10 characters, then deploy again.'), tryOut());
+    }
+    if (!state.signedIn) return login();
+    content = mergeContent(seed, await api('content?edit'));
+  } catch (err) {
+    return err.missing && !import.meta.env.PROD
+      ? message('Saving works on the live site', h('p', {}, 'This is a local copy without the save service.'), tryOut())
+      : message('The dashboard could not load', h('p', {}, err.message), h('button', { class: 'btn main', type: 'button', onclick: start }, 'Try again'));
+  }
   markSaved(SECTIONS.map((s) => s.key));
   shell();
 }
@@ -221,7 +226,7 @@ function shell() {
         h('nav', { 'aria-label': 'Sections' }, SECTIONS.map((s) => h('button', { type: 'button', 'data-key': s.key, onclick: () => { current = s.key; openItem = null; section(); scrollTo(0, 0); } }, s.title))),
         h('div', { class: 'aside-end' },
           h('a', { href: '/', target: '_blank', rel: 'noopener' }, 'Open the site'),
-          !demo && h('button', { type: 'button', onclick: async () => { if (!dirtyKeys().length || confirm('You have unsaved changes. Sign out anyway?')) { await db.auth.signOut(); login(); document.querySelector('.bar')?.remove(); } } }, 'Sign out'))),
+          !demo && h('button', { type: 'button', onclick: async () => { if (!dirtyKeys().length || confirm('You have unsaved changes. Sign out anyway?')) { await api('session', { method: 'DELETE' }).catch(() => {}); saved = {}; login(); } } }, 'Sign out'))),
       h('main', { id: 'main' })),
     h('div', { class: 'bar', hidden: true },
       h('span', {}),
@@ -253,7 +258,7 @@ function section() {
     demo && h('p', { class: 'demo' }, 'Trial view: nothing here is saved.'),
     s.intro && h('p', { class: 'intro' }, s.intro),
     s.form
-      ? h('div', { class: 'card open' }, s.fields.map((f) => field(f, content[s.key], section, s.key)))
+      ? h('div', { class: 'card open' }, s.fields.map((f) => field(f, content[s.key], section)))
       : h('ol', { class: 'items' }, content[s.key].map((item, i) => row(s, item, i))),
     !s.form && !content[s.key].length && h('p', { class: 'empty' }, `Nothing here yet, so this part is hidden on the site. Press Add ${s.one} to start.`),
   ].filter(Boolean));
@@ -292,7 +297,7 @@ function row(s, item, i) {
         h('button', { type: 'button', class: 'icon up', disabled: !i, 'aria-label': `Move ${name} up`, onclick: () => move(s, i, -1) }, icon(UP)),
         h('button', { type: 'button', class: 'icon down', disabled: i === all.length - 1, 'aria-label': `Move ${name} down`, onclick: () => move(s, i, 1) }, icon(DOWN)),
         h('button', { type: 'button', class: 'icon', 'aria-label': `Delete ${name}`, onclick: () => { all.splice(i, 1); openItem = null; section(); toast(`${name} deleted.`, { label: 'Undo', run: () => { all.splice(i, 0, item); section(); } }); } }, icon(BIN)))),
-    open && h('div', { class: 'fields' }, s.fields.map((f) => field(f, item, section, s.key))));
+    open && h('div', { class: 'fields' }, s.fields.map((f) => field(f, item, section))));
 }
 
 /* ---------- actions ---------- */
@@ -317,15 +322,16 @@ async function save() {
     return;
   }
   const keys = dirtyKeys();
-  if (demo) return toast('Trial view: connect the database to save.');
+  if (demo) return toast('Trial view: nothing is saved here.');
   const button = document.querySelector('.bar .main');
   busy = true; button.disabled = true; button.textContent = 'Saving…';
   const sent = keys.map((key) => ({ key, data: structuredClone(content[key]) }));
-  const { data, error } = await db.from('site_content').upsert(sent).select('key');
+  let failed;
+  try {
+    await api('content', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(sent) });
+  } catch (err) { failed = err.message; }
   busy = false; button.disabled = false; button.textContent = 'Save changes';
-  if (error || data?.length !== keys.length) {
-    return toast(/jwt|expired/i.test(error?.message || '') ? 'Your session ended. Open the dashboard in a new tab, sign in, then save again here.' : `Not saved: ${error?.message || 'the database refused the change.'}`);
-  }
+  if (failed) return toast(`Not saved. ${failed}`);
   sent.forEach((r) => { saved[r.key] = fingerprint(r.data); });
   bar();
   toast('Saved. The site shows it now.', { label: 'Open the site', run: () => window.open('/', '_blank', 'noopener') });
@@ -345,4 +351,4 @@ function preview() {
 
 addEventListener('beforeunload', (e) => { if (dirtyKeys().length && !demo && Object.keys(saved).length) e.preventDefault(); });
 
-if (db) start(); else setup();
+start();

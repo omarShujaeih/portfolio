@@ -1,21 +1,20 @@
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { renderPage, mergeContent, esc } from './src/render.js';
 
 const SITE = 'https://omarshujaeih.netlify.app';
 
-// The newest saved content if the database answers, otherwise content/content.json.
-async function loadContent(env) {
+// Builds on Netlify start from what was last saved in the dashboard, otherwise from content/content.json.
+async function loadContent() {
   const seed = JSON.parse(await readFile(resolve('content/content.json'), 'utf8'));
-  const { VITE_SUPABASE_URL: url, VITE_SUPABASE_ANON_KEY: key } = env;
-  if (!url || !key) return seed;
+  if (!process.env.NETLIFY || !process.env.URL) return seed;
   try {
-    const r = await fetch(`${url}/rest/v1/site_content?select=key,data`, { headers: { apikey: key }, signal: AbortSignal.timeout(10000) });
+    const r = await fetch(`${process.env.URL}/api/content?edit`, { signal: AbortSignal.timeout(10000) });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return mergeContent(seed, await r.json());
   } catch (e) {
-    console.warn(`Could not read Supabase (${e.message}). Building with content/content.json.`);
+    console.warn(`No saved content yet (${e.message}). Building with content/content.json.`);
     return seed;
   }
 }
@@ -41,10 +40,9 @@ function head(c) {
 <script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>`;
 }
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), 'VITE_');
+export default defineConfig(() => {
   let content;
-  const get = () => (content ??= loadContent(env));
+  const get = () => (content ??= loadContent());
   return {
     build: {
       target: 'es2022',
