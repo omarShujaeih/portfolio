@@ -1,0 +1,132 @@
+{
+  "site": {
+    "ground": "ink",
+    "marquee": ["JavaScript", "React", "Flutter", "Python", "Java", "Spring Boot", "Django", "Supabase", "MySQL", "Git"],
+    "contactLine1": "Have an idea?",
+    "contactLine2": "Let's stitch it."
+  },
+  "profile": {
+    "name": "Omar Shujaeih",
+    "photo": "/img/omar.webp",
+    "kicker": "Software developer · Startup co-founder",
+    "headline1": "From idea",
+    "headline2": "to",
+    "headlineAccent": "product.",
+    "intro": "I'm Omar. I build web and mobile products, co-founded Selecto and Melviro, and lead tech communities in Palestine.",
+    "email": "omarshujaeih@gmail.com",
+    "phone": "+970 594 505 012",
+    "whatsapp": "https://wa.me/970594505012",
+    "linkedin": "https://linkedin.com/in/omar-shujaeih",
+    "github": "https://github.com/omarShujaeih",
+    "location": "Ramallah, Palestine",
+    "cv": "/files/Omar-Shujaeih-CV.pdf"
+  },
+  "roles": [
+    { "when": "2025 – 2026", "role": "President", "org": "CS, Cybersecurity & AI Club, Birzeit" },
+    { "when": "2025 – now", "role": "Co-founder & Tech Lead", "org": "Selecto" },
+    { "when": "2026 – now", "role": "Co-founder", "org": "Melviro" },
+    { "when": "2026", "role": "Judge", "org": "World Robot Olympiad, Palestine" }
+  ],
+  "startups": [
+    {
+      "name": "Melviro",
+      "logo": "/img/melviro-logo.webp",
+      "logoIsName": false,
+      "theme": "night",
+      "summary": "A software startup building websites, phone apps, accounting systems and online stores.",
+      "kicker": "Software startup · Co-founder",
+      "heading": "Ideas turned into digital products.",
+      "text": "Melviro builds websites, phone apps, accounting and management systems, and online stores for businesses.",
+      "tags": ["Websites", "Phone apps", "Accounting systems", "Online stores"],
+      "facts": [],
+      "desktop": "/img/melviro-desktop.webp",
+      "phone": "/img/melviro-phone.webp",
+      "screens": [],
+      "links": [{ "label": "melvirotech.com", "url": "https://melvirotech.com/" }]
+    },
+    {
+      "name": "Selecto",
+      "logo": "/img/selecto-green.svg",
+      "logoLight": "/img/selecto-white.svg",
+      "logoIsName": true,
+      "theme": "leaf",
+      "summary": "Surplus food from restaurants, sold at a discount instead of thrown away. I lead the technology.",
+      "kicker": "",
+      "heading": "Good food shouldn't end the day in the bin.",
+      "text": "Restaurants list what they haven't sold, customers grab it at a discount and pick it up. I co-founded Selecto and lead its technology.",
+      "tags": [],
+      "facts": [
+        { "value": "~80%", "text": "of a campus cafeteria's daily surplus sold in a one-week pilot" },
+        { "value": "New", "text": "customers: most buyers came through the platform" },
+        { "value": "2nd", "text": "place in Hult Prize at Birzeit" },
+        { "value": "Incubated", "text": "at Nawah and Flat6Labs" }
+      ],
+      "desktop": "",
+      "phone": "",
+      "screens": ["/img/selecto-home.webp", "/img/selecto-splash.webp", "/img/selecto-offers.webp"],
+      "links": [
+        { "label": "Try the prototype", "url": "https://selecto-delicious.omarshujaeih.workers.dev/" },
+        { "label": "At the National Forum", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7518663392501563393/" }
+      ]
+    }
+  ],
+  "projects": [
+    { "featured": true, "name": "Al Ameer Fresh Nuts", "kind": "Client work · online store", "text": "A storefront for a nut roastery: catalog by category, weekly offers, wishlist, cart and a step-by-step checkout.", "tags": ["E-commerce", "Cart and checkout", "Responsive"], "url": "https://ameerfreshnuts.netlify.app/", "color": "coffee", "desktop": "/img/ameer-desktop.webp", "phone": "/img/ameer-phone.webp", "big": "" },
+    { "featured": true, "name": "Muhanna Furniture", "kind": "Client work · showroom", "text": "An Arabic catalog for a furniture showroom: browse by room, see recent work, find the shop and message on WhatsApp.", "tags": ["Arabic, right to left", "Supabase", "WhatsApp"], "url": "https://muhannafurniture.netlify.app/", "color": "walnut", "desktop": "/img/muhanna-desktop.webp", "phone": "/img/muhanna-phone.webp", "big": "" },
+    { "featured": true, "name": "Saeed Studio", "kind": "Client work · photography studio", "text": "A cinematic site for a photo and video studio: services, selected work, packages and booking sent straight to WhatsApp.", "tags": ["Booking flow", "Packages", "Arabic"], "url": "https://saeedstudio.netlify.app/", "color": "night", "desktop": "/img/saeed-desktop.webp", "phone": "/img/saeed-phone.webp", "big": "" },
+    { "featured": true, "name": "Before You Fly", "kind": "Team project · travel", "text": "A travel readiness dashboard that brings seven public APIs together before a trip.", "tags": ["React", "7 public APIs", "Dashboard"], "url": "https://beforefly.netlify.app/", "color": "forest", "desktop": "/img/beforefly-desktop.webp", "phone": "/img/beforefly-phone.webp", "big": "" },
+    { "featured": false, "name": "Car rental platform", "kind": "", "text": "Designed first: requirements, models and architecture.", "tags": [], "url": "", "color": "blue", "desktop": "", "phone": "", "big": "SRS → UML → ERD → REST" },
+    { "featured": false, "name": "Al-Ghazal Exchange", "kind": "", "text": "An accounts ledger for a currency exchange office.", "tags": [], "url": "", "color": "gold", "desktop": "", "phone": "", "big": "Balances, currencies, ledger" },
+    { "featured": false, "name": "Star Hunter", "kind": "", "text": "A browser game for learning arithmetic by catching stars.", "tags": [], "url": "", "color": "plum", "desktop": "", "phone": "", "big": "3 + 4 = ★" }
+  ],
+  "stats": [
+    { "value": "~80%", "text": "of a cafeteria's daily surplus sold in Selecto's one-week pilot" },
+    { "value": "200+", "text": "students from 3 universities at a contest I helped organize" },
+    { "value": "400+", "text": "volunteer hours" },
+    { "value": "2nd", "text": "place, Hult Prize at Birzeit" }
+  ],
+  "journey": [
+    { "year": "2024", "text": "PR and partnerships at the CS club, bringing in tech sponsors." },
+    { "year": "2025", "text": "Club president. Selecto starts." },
+    { "year": "2026", "text": "Melviro. Judge at WRO Palestine. Odoo training at Krioza." }
+  ],
+  "study": {
+    "name": "Web-Based Car Rental System",
+    "text": "Renting a car in Palestine is scattered: office visits, few peer-to-peer options and no single place to compare. Our project brings renters, private car owners and rental companies into one platform, with identity checks and two-way ratings to build trust.",
+    "tags": ["Map-based search", "AI chatbot support", "ML price estimate", "Identity verification", "Host dashboards", "Reviews and ratings"],
+    "note": "Software engineering project. Stack: React, Node.js and Express, MongoDB Atlas, Google Maps. Team: Omar Shujaeih, Abdalrahman Hussein, Sameer Qindah.",
+    "steps": [
+      { "title": "Search", "text": "Find available cars on the map" },
+      { "title": "Verify", "text": "Identity and documents checked" },
+      { "title": "Book", "text": "Request, approve and pay" },
+      { "title": "Rate", "text": "Both sides leave a review" }
+    ]
+  },
+  "moments": [
+    { "tag": "National forum", "title": "Selecto at Smart Palestine", "text": "Showing the app to entrepreneurs and investors at the 11th National Forum.", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7518663392501563393/" },
+    { "tag": "Mentorship", "title": "NASA Space Apps Challenge", "text": "Mentored Birzeit teams building with NASA open data.", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7527997746637697024/" },
+    { "tag": "Judging", "title": "World Robot Olympiad", "text": "Judged RoboMission Senior in Palestine, 2026.", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7486816290385481728/" },
+    { "tag": "Community", "title": "33+ student clubs in one event", "text": "Part of a gathering of 180+ students, mostly from tech clubs.", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7497264697969176576/" },
+    { "tag": "Organizing", "title": "Arab AI Olympiad", "text": "Helped organize the first Palestinian participation.", "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7451747292321230848/" },
+    { "tag": "Leadership", "title": "Closing my term as president", "text": "From club member to president, and what I hope I left behind.", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7475893352400388096/" }
+  ],
+  "repos": [
+    { "name": "REdrive-", "text": "Car rental platform code", "url": "https://github.com/omarShujaeih/REdrive-" },
+    { "name": "before-fly", "text": "Travel readiness dashboard", "url": "https://github.com/omarShujaeih/before-fly" },
+    { "name": "krioza-training", "text": "Odoo module from ERP training", "url": "https://github.com/omarShujaeih/krioza-training" },
+    { "name": "Green-opportunity", "text": "Green opportunities platform in Arabic", "url": "https://github.com/omarShujaeih/Green-opportunity" }
+  ],
+  "community": [
+    { "role": "Club president", "text": "CS, Cybersecurity and AI Club at Birzeit, 2025–2026." },
+    { "role": "PR and partnerships", "text": "Brought sponsors to the club, including Mada, Foothill, True Time Solutions and Universal." },
+    { "role": "GeeksforGeeks chapter", "text": "Co-leader and assistant leader, 2025–2026, including the first GfG coding competition in Palestine." },
+    { "role": "Competition organizer", "text": "10+ competitions, among them the PCPC Birzeit qualifier and NASA Space Apps." },
+    { "role": "Debate team", "text": "Arabic debating for Birzeit University." }
+  ],
+  "tools": [
+    { "name": "Languages", "text": "JavaScript, Python, Java, C, Dart, PHP, SQL" },
+    { "name": "Build with", "text": "React, Vite, Flutter, Supabase, Firebase, MySQL, Git" },
+    { "name": "Practices", "text": "REST, OOP, testing basics, AI-assisted development" },
+    { "name": "Training", "text": "Odoo ERP at Krioza, frontend at Knowledge Academy, Vibe Coding at True Time, Yalla STEAM" }
+  ]
+}
