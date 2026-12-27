@@ -15,6 +15,8 @@ const list = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
 const each = (items, fn) => list(items).map(fn).join('');
 const slug = (v, i) => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `item-${i}`;
 
+// A project that links to its repository gets a button that says so.
+const code = (url) => /^https:\/\/github\.com\//.test(url);
 const ARROW = '<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg>';
 const ext = 'target="_blank" rel="noopener"';
 
@@ -118,7 +120,7 @@ ${p.kind ? `<p class="kind">${esc(p.kind)}</p>` : ''}
 <h3>${esc(p.name)}</h3>
 <p>${esc(p.text)}</p>
 ${chips(p.tags)}
-${url ? `<a class="btn white" href="${url}" ${ext} aria-label="Visit the ${esc(p.name)} site">Visit the site ${ARROW}</a>` : ''}
+${url ? `<a class="btn white" href="${url}" ${ext} aria-label="${code(url) ? `See the ${esc(p.name)} code` : `Visit the ${esc(p.name)} site`}">${code(url) ? 'See the code' : 'Visit the site'} ${ARROW}</a>` : ''}
 </div>
 ${visual}
 </article>`;
