@@ -112,7 +112,6 @@
   ],
   "repos": [
     { "name": "REdrive-", "text": "Car rental platform code", "url": "https://github.com/omarShujaeih/REdrive-" },
-    { "name": "before-fly", "text": "Travel readiness dashboard", "url": "https://github.com/omarShujaeih/before-fly" },
     { "name": "krioza-training", "text": "Odoo module from ERP training", "url": "https://github.com/omarShujaeih/krioza-training" },
     { "name": "Green-opportunity", "text": "Green opportunities platform in Arabic", "url": "https://github.com/omarShujaeih/Green-opportunity" }
   ],
