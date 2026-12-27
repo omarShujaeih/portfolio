@@ -5,7 +5,7 @@ const url = (key, label, more = {}) => ({ key, label, type: 'url', ...more });
 const tags = (key, label, more = {}) => ({ key, label, type: 'tags', hint: 'One per line', ...more });
 const image = (key, label, more = {}) => ({ key, label, type: 'image', ...more });
 
-const PROJECT_COLOURS = ['coffee', 'walnut', 'night', 'forest', 'blue', 'gold', 'plum', 'wine'];
+const PROJECT_COLOURS = ['coffee', 'walnut', 'night', 'forest', 'blue', 'petrol', 'gold', 'plum', 'wine'];
 
 export const SECTIONS = [
   {

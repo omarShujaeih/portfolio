@@ -130,6 +130,7 @@ h1 em{font-style:normal;color:var(--a)}
 .c-night{--c:linear-gradient(135deg,#0d0d10,#2f2a44);--k:#e6b84a}
 .c-forest{--c:linear-gradient(135deg,#0f2418,#2f5a3a);--k:#c6f08d}
 .c-blue{--c:linear-gradient(140deg,#17202e,#34507a);--k:#a9d1ff}
+.c-petrol{--c:linear-gradient(140deg,#0c3238,#1b5f68);--k:#a5e0dc}
 .c-gold{--c:linear-gradient(140deg,#3a2a08,#8a6a14);--k:#ffe08a}
 .c-plum{--c:linear-gradient(140deg,#2a0d2e,#6a2c6f);--k:#efb6f3}
 .c-wine{--c:linear-gradient(140deg,#2a0c13,#742637);--k:#ffc3a8}

@@ -71,7 +71,7 @@ aside .dirty::after{content:"";display:inline-block;width:7px;height:7px;border-
 .swatches input{position:absolute;opacity:0;width:1px;height:1px}
 .swatch{width:28px;height:28px;border-radius:50%}
 .c-coffee{background:linear-gradient(135deg,#2b1c0d,#8a6120)}.c-walnut{background:linear-gradient(135deg,#1f1a17,#7a5c47)}.c-night{background:linear-gradient(135deg,#0d0d10,#40395c)}.c-forest{background:linear-gradient(135deg,#0f2418,#3a7049)}
-.c-blue{background:linear-gradient(135deg,#17202e,#3e6194)}.c-gold{background:linear-gradient(135deg,#3a2a08,#b0881c)}.c-plum{background:linear-gradient(135deg,#2a0d2e,#81388a)}.c-wine{background:linear-gradient(135deg,#2a0c13,#8d3046)}.c-leaf{background:linear-gradient(135deg,#0b3d27,#1d9560)}
+.c-blue{background:linear-gradient(135deg,#17202e,#3e6194)}.c-petrol{background:linear-gradient(135deg,#0c3238,#25757f)}.c-gold{background:linear-gradient(135deg,#3a2a08,#b0881c)}.c-plum{background:linear-gradient(135deg,#2a0d2e,#81388a)}.c-wine{background:linear-gradient(135deg,#2a0c13,#8d3046)}.c-leaf{background:linear-gradient(135deg,#0b3d27,#1d9560)}
 .g-ink{background:#131824}.g-navy{background:#0f1f3d}.g-wine{background:#2a1019}.g-graphite{background:#1a1a1c}
 .rows .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 40px;gap:10px;align-items:end;margin-bottom:10px}
 .rows>.btn{align-self:flex-start}
