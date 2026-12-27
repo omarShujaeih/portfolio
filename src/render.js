@@ -82,10 +82,12 @@ function hero(p) {
 </nav>
 <div class="open">
 <h1>${esc(p.headline1)}<br>${esc(p.headline2)} ${esc(p.headlineAccent)}</h1>
+${software()}
+<div class="side" data-side>
+${person ? `<div class="person"><img src="${person}" alt="${esc(p.name)}" width="650" height="1040" fetchpriority="high"></div>` : ''}
 <div class="hello"><p>${esc(p.intro)}</p>
 <div class="row"><a class="btn solid" href="#work">See the work</a>${cv ? `<a class="btn line" href="${cv}" ${ext}>Download CV</a>` : ''}</div></div>
-${software()}
-${person ? `<img class="person" src="${person}" alt="${esc(p.name)}" width="650" height="1040" fetchpriority="high">` : ''}
+</div>
 </div></div>
 </header>`;
 }

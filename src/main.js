@@ -9,7 +9,7 @@ let watcher;
 
 function reveal() {
   watcher?.disconnect();
-  const items = app.querySelectorAll('[data-anim]:not(.go)');
+  const items = app.querySelectorAll(':is([data-anim],[data-side]):not(.go)');
   if (!('IntersectionObserver' in window)) return items.forEach((el) => el.classList.add('go'));
   watcher = new IntersectionObserver((entries) => entries.forEach((e) => {
     // Anything already scrolled past is shown too, so jumping down never leaves gaps.
@@ -42,6 +42,16 @@ app.addEventListener('click', (e) => {
   if (open) setPanel(open.dataset.open, open.getAttribute('aria-expanded') !== 'true');
   if (close) setPanel(close.dataset.close, false);
 });
+
+// The portrait and the disc behind it lean slightly with the pointer.
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  app.addEventListener('pointermove', (e) => {
+    const side = !calm.matches && e.target.closest('.top')?.querySelector('.side');
+    if (!side) return;
+    side.style.setProperty('--mx', ((e.clientX / innerWidth) * 2 - 1).toFixed(2));
+    side.style.setProperty('--my', ((e.clientY / innerHeight) * 2 - 1).toFixed(2));
+  });
+}
 
 async function newest() {
   const r = await fetch('/api/content');
