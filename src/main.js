@@ -41,6 +41,14 @@ app.addEventListener('click', (e) => {
   if (close) setPanel(close.dataset.close, false);
 });
 
+// The line in the first screen follows the slider.
+app.addEventListener('input', (e) => {
+  if (!e.target.matches('.slide')) return;
+  const lab = e.target.closest('.lab');
+  lab.style.animation = 'none';
+  lab.style.setProperty('--v', e.target.value);
+});
+
 async function newest() {
   const r = await fetch('/api/content');
   if (!r.ok || !/json/.test(r.headers.get('content-type'))) throw new Error(`content ${r.status}`);

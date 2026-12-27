@@ -27,12 +27,12 @@ export const SECTIONS = [
   {
     key: 'profile', title: 'Profile', form: true,
     fields: [
-      image('photo', 'Profile photo', { width: 1200, shape: 'portrait', hint: 'An upright photo works best. The top of it is kept in view.' }),
+      image('cutout', 'Your photo in the first screen', { width: 900, shape: 'portrait', hint: 'Use a PNG or WebP with the background removed.' }),
+      image('screen', 'Product picture in the first screen', { width: 1600, shape: 'desktop', hint: 'A wide screenshot. The pencil drawing is made from it for you.' }),
       t('name', 'Name', { required: true }),
-      t('kicker', 'Line above the headline'),
-      t('headline1', 'Headline, first line'),
-      t('headline2', 'Headline, second line'),
-      t('headlineAccent', 'Headline, red word'),
+      t('headline1', 'Headline, first part'),
+      t('headline2', 'Headline, second part'),
+      t('headlineAccent', 'Headline, last word'),
       area('intro', 'Introduction'),
       { key: 'cv', label: 'CV', type: 'pdf', hint: 'PDF, up to 4 MB. Leave empty to hide the button.' },
       t('email', 'Email'),

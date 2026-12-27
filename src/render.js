@@ -38,26 +38,42 @@ ${p ? `<div class="handset"><img src="${p}" alt="${esc(name)} on a phone" width=
 </div>`;
 }
 
+// The headline, a real site and the portrait, drawn twice: in pencil and finished.
+// The visitor slides a line across to turn one into the other.
+function scene(p, pencil) {
+  const screen = safeUrl(p.screen);
+  const person = safeUrl(p.cutout);
+  const words = [p.headline1, p.headline2, p.headlineAccent].map((w) => String(w ?? '').trim());
+  const drawn = (src, cls) => `<div class="${cls} pencil" style="-webkit-mask-image:url('${src}');mask-image:url('${src}')"><div><img src="${src}" alt=""><img src="${src}" alt=""></div></div>`;
+  const real = (src, cls, alt, size) => `<div class="${cls}"><img src="${src}" alt="${esc(alt)}" ${size} fetchpriority="high"></div>`;
+  const line = `<span>${esc(words[0])}</span> <span>${esc(words[1])} ${esc(words[2])}</span>`;
+  return `<div class="layer ${pencil ? 'sketch' : 'done'}"${pencil ? ' aria-hidden="true"' : ''}>
+${pencil ? `<p class="headline">${line}</p>` : `<h1 class="headline">${line}</h1>`}
+${screen ? (pencil ? drawn(screen, 'shot') : real(screen, 'shot', 'A website and a phone app', 'width="1280" height="800"')) : ''}
+${person ? (pencil ? drawn(person, 'me') : real(person, 'me', p.name, 'width="650" height="1040"')) : ''}
+</div>`;
+}
+
 function hero(p) {
-  const photo = safeUrl(p.photo);
   const cv = safeUrl(p.cv);
-  return `<header class="wrap">
+  const letters = `${p.headline1} ${p.headline2} ${p.headlineAccent}`.length;
+  return `<header class="top"><div class="wrap">
 <nav class="nav" aria-label="Main">
 <a class="brand" href="#top">${esc(p.name)}</a>
 <div class="nav-links"><a href="#work">Work</a><a href="#startups">Startups</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div>
 </nav>
-<div class="hero">
-<div class="hero-text">
-<p class="hero-role">${esc(p.kicker)}</p>
-<h1>${esc(p.headline1)}<br>${esc(p.headline2)} <em>${esc(p.headlineAccent)}</em></h1>
-<p class="hero-intro">${esc(p.intro)}</p>
+<div class="lab" style="--n:${letters}">
+${scene(p, true)}${scene(p, false)}
+<div class="lab-text">
+<p>${esc(p.intro)}</p>
 <div class="row"><a class="btn solid" href="#work">See the work</a>${cv ? `<a class="btn line" href="${cv}" ${ext}>Download CV</a>` : ''}</div>
-<div class="row small">${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}${p.phone ? `<a href="tel:${esc(String(p.phone).replace(/[^+\d]/g, ''))}">${esc(p.phone)}</a>` : ''}</div>
 </div>
-${photo ? `<div class="portrait"><img src="${photo}" alt="${esc(p.name)}" width="854" height="1280" fetchpriority="high"></div>` : ''}
-</div>
-<svg class="stitches" aria-hidden="true" width="100%" height="18"><defs><pattern id="stitch" width="24" height="18" patternUnits="userSpaceOnUse"><path d="M9 3l6 6M15 3L9 9M3 6l6 6M9 6L3 12M15 6l6 6M21 6l-6 6M9 9l6 6M15 9l-6 6"/></pattern></defs><rect width="100%" height="18" fill="url(#stitch)"/></svg>
-</header>`;
+<div class="cut" aria-hidden="true"><i></i></div>
+<input class="slide" type="range" min="0" max="100" step="0.5" value="44" aria-label="Slide between the sketch and the finished product">
+</div></div>
+</header>
+<div class="wrap"><svg class="stitches" aria-hidden="true" width="100%" height="18"><defs><pattern id="stitch" width="24" height="18" patternUnits="userSpaceOnUse"><path d="M9 3l6 6M15 3L9 9M3 6l6 6M9 6L3 12M15 6l6 6M21 6l-6 6M9 9l6 6M15 9l-6 6"/></pattern></defs><rect width="100%" height="18" fill="url(#stitch)"/></svg>
+</div>`;
 }
 
 const roles = (items) => (list(items).length ? `<div class="wrap grid roles">${each(items, (r) => `<div class="card lift" data-anim="flip"><span class="tag">${esc(r.when)}</span><h2 class="h-role">${esc(r.role)}</h2><p>${esc(r.org)}</p></div>`)}</div>` : '');
