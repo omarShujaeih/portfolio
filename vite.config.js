@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { renderPage, mergeContent, esc } from './src/render.js';
 
-const SITE = 'https://omarshujaeih.netlify.app';
+const SITE = 'https://omarshujaeih.dev';
 
 // Builds on Netlify start from what was last saved in the dashboard, otherwise from content/content.json.
 async function loadContent() {
