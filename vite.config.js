@@ -29,6 +29,7 @@ function head(c) {
   return `<title>${esc(title)}</title>
 <meta name="description" content="${esc(p.intro)}">
 <link rel="canonical" href="${SITE}/">
+<meta name="google-site-verification" content="m6VZbGWITlTyM9WWdZTX2qw2UqrWT55U2i7QgZbluaU">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}/">
