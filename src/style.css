@@ -91,6 +91,7 @@ section h2{font-size:clamp(32px,4vw,40px);line-height:1.15;margin-bottom:28px}
 .stitches path{stroke:var(--a);stroke-width:1.1;fill:none}
 
 .roles{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding-block:56px 88px}
+.roles{--ink:#15295a;--card:#eef2f8;--line:#d3dcea;--mut:#4a5876;color:var(--ink)}
 .roles .card{padding:24px}
 .h-role{font-size:26px;font-weight:700;line-height:1.15;margin:0}
 
