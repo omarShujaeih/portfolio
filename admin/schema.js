@@ -28,7 +28,6 @@ export const SECTIONS = [
     key: 'profile', title: 'Profile', form: true,
     fields: [
       image('cutout', 'Your photo in the first screen', { width: 900, shape: 'portrait', hint: 'Use a PNG or WebP with the background removed.' }),
-      image('screen', 'Product picture in the first screen', { width: 1600, shape: 'desktop', hint: 'A wide screenshot. The pencil drawing is made from it for you.' }),
       t('name', 'Name', { required: true }),
       t('headline1', 'Headline, first part'),
       t('headline2', 'Headline, second part'),

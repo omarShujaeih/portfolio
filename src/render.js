@@ -38,38 +38,54 @@ ${p ? `<div class="handset"><img src="${p}" alt="${esc(name)} on a phone" width=
 </div>`;
 }
 
-// The headline, a real site and the portrait, drawn twice: in pencil and finished.
-// The visitor slides a line across to turn one into the other.
-function scene(p, pencil) {
-  const screen = safeUrl(p.screen);
-  const person = safeUrl(p.cutout);
-  const words = [p.headline1, p.headline2, p.headlineAccent].map((w) => String(w ?? '').trim());
-  const drawn = (src, cls) => `<div class="${cls} pencil" data-mask="${src}"><div><img src="${src}" alt=""><img src="${src}" alt=""></div></div>`;
-  const real = (src, cls, alt, size) => `<div class="${cls}"><img src="${src}" alt="${esc(alt)}" ${size} fetchpriority="high"></div>`;
-  const line = `<span>${esc(words[0])}</span> <span>${esc(words[1])} ${esc(words[2])}</span>`;
-  return `<div class="layer ${pencil ? 'sketch' : 'done'}"${pencil ? ' aria-hidden="true"' : ''}>
-${pencil ? `<p class="headline">${line}</p>` : `<h1 class="headline">${line}</h1>`}
-${screen ? (pencil ? drawn(screen, 'shot') : real(screen, 'shot', 'A website and a phone app', 'width="1280" height="800"')) : ''}
-${person ? (pencil ? drawn(person, 'me') : real(person, 'me', p.name, 'width="650" height="1040"')) : ''}
-</div>`;
-}
+// The picture in the first screen: software going from code, to an outline, to a working app.
+// Everything it needs is in the HTML, so without motion it simply shows the finished app.
+const CODE = [
+  '<i>// The idea: let customers book online.</i>',
+  '<b>export function</b> <u>Week</u>({ bookings }) {',
+  '  <b>const</b> [draft, setDraft] = <u>useState</u>(empty);',
+  '',
+  '  <b>return</b> (',
+  '    &lt;<u>Calendar</u> days={<s>5</s>} from=<s>"10:00"</s>&gt;',
+  '      {bookings.<u>map</u>((b) =&gt; (',
+  '        &lt;<u>Booking</u> key={b.id} {...b} /&gt;',
+  '      ))}',
+  '      &lt;<u>NewBooking</u> onConfirm={save} /&gt;',
+  '    &lt;/<u>Calendar</u>&gt;',
+  '  );',
+  '}',
+];
+const BOOKINGS = [['Fitting', '10:00'], ['Repair', '12:00'], ['Pickup', '11:00'], ['Visit', '14:00'], ['Fitting', '10:00'], ['Repair', '13:00'], ['Pickup', '15:00']];
+const piece = (cls, inner) => `<div class="piece ${cls}"><div>${inner}</div></div>`;
+const software = () => `<div class="build" data-ui>
+<div class="build-bar"><span class="state"><span>Draft</span><span>Live</span></span><button type="button" data-again>Build it again</button></div>
+<div class="build-view" role="img" aria-label="Code turns into an outline, and the outline into a working booking app.">
+<div class="app">
+<div class="app-side">${['Calendar', 'Customers', 'Messages', 'Reports'].map((t) => piece('item', t)).join('')}</div>
+<div class="app-main">
+<div class="app-head">${piece('title', 'This week')}${piece('days', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d) => `<span>${d}</span>`).join(''))}</div>
+<div class="cal">${BOOKINGS.map(([what, at]) => piece('slot', `<strong>${what}</strong>${at}`)).join('')}<div class="slot fresh"><strong>Fitting</strong>16:00</div></div>
+</div>
+<div class="app-form">${piece('form-title', 'New booking')}${piece('field', '<span>Service</span>Fitting')}${piece('field', '<span>Day</span>Thursday')}${piece('field', '<span>Time</span>16:00')}<div class="piece confirm"><div><span>Confirm booking</span><span>Booked</span></div></div></div>
+</div>
+<pre class="code"><code>${CODE.map((l) => `<span>${l || ' '}</span>`).join('')}</code></pre>
+<svg class="pointer" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg>
+</div></div>`;
 
 function hero(p) {
   const cv = safeUrl(p.cv);
-  const letters = `${p.headline1} ${p.headline2} ${p.headlineAccent}`.length;
+  const person = safeUrl(p.cutout);
   return `<header class="top"><div class="wrap">
 <nav class="nav" aria-label="Main">
 <a class="brand" href="#top">${esc(p.name)}</a>
 <div class="nav-links"><a href="#work">Work</a><a href="#startups">Startups</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div>
 </nav>
-<div class="lab" data-letters="${letters}">
-${scene(p, true)}${scene(p, false)}
-<div class="lab-text">
-<p>${esc(p.intro)}</p>
-<div class="row"><a class="btn solid" href="#work">See the work</a>${cv ? `<a class="btn line" href="${cv}" ${ext}>Download CV</a>` : ''}</div>
-</div>
-<div class="cut" aria-hidden="true"><i></i></div>
-<input class="slide" type="range" min="0" max="100" step="0.5" value="44" aria-label="Slide between the sketch and the finished product">
+<div class="open">
+<h1>${esc(p.headline1)}<br>${esc(p.headline2)} ${esc(p.headlineAccent)}</h1>
+<div class="hello"><p>${esc(p.intro)}</p>
+<div class="row"><a class="btn solid" href="#work">See the work</a>${cv ? `<a class="btn line" href="${cv}" ${ext}>Download CV</a>` : ''}</div></div>
+${software()}
+${person ? `<img class="person" src="${person}" alt="${esc(p.name)}" width="650" height="1040" fetchpriority="high">` : ''}
 </div></div>
 </header>
 <div class="wrap"><svg class="stitches" aria-hidden="true" width="100%" height="18"><defs><pattern id="stitch" width="24" height="18" patternUnits="userSpaceOnUse"><path d="M9 3l6 6M15 3L9 9M3 6l6 6M9 6L3 12M15 6l6 6M21 6l-6 6M9 9l6 6M15 9l-6 6"/></pattern></defs><rect width="100%" height="18" fill="url(#stitch)"/></svg>
