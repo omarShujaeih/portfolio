@@ -87,9 +87,7 @@ function hero(p) {
 ${software()}
 ${person ? `<img class="person" src="${person}" alt="${esc(p.name)}" width="650" height="1040" fetchpriority="high">` : ''}
 </div></div>
-</header>
-<div class="wrap"><svg class="stitches" aria-hidden="true" width="100%" height="18"><defs><pattern id="stitch" width="24" height="18" patternUnits="userSpaceOnUse"><path d="M9 3l6 6M15 3L9 9M3 6l6 6M9 6L3 12M15 6l6 6M21 6l-6 6M9 9l6 6M15 9l-6 6"/></pattern></defs><rect width="100%" height="18" fill="url(#stitch)"/></svg>
-</div>`;
+</header>`;
 }
 
 const roles = (items) => (list(items).length ? `<div class="wrap grid roles">${each(items, (r) => `<div class="card lift" data-anim="flip"><span class="tag">${esc(r.when)}</span><h2 class="h-role">${esc(r.role)}</h2><p>${esc(r.org)}</p></div>`)}</div>` : '');
