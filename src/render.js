@@ -44,7 +44,7 @@ function scene(p, pencil) {
   const screen = safeUrl(p.screen);
   const person = safeUrl(p.cutout);
   const words = [p.headline1, p.headline2, p.headlineAccent].map((w) => String(w ?? '').trim());
-  const drawn = (src, cls) => `<div class="${cls} pencil" style="-webkit-mask-image:url('${src}');mask-image:url('${src}')"><div><img src="${src}" alt=""><img src="${src}" alt=""></div></div>`;
+  const drawn = (src, cls) => `<div class="${cls} pencil" data-mask="${src}"><div><img src="${src}" alt=""><img src="${src}" alt=""></div></div>`;
   const real = (src, cls, alt, size) => `<div class="${cls}"><img src="${src}" alt="${esc(alt)}" ${size} fetchpriority="high"></div>`;
   const line = `<span>${esc(words[0])}</span> <span>${esc(words[1])} ${esc(words[2])}</span>`;
   return `<div class="layer ${pencil ? 'sketch' : 'done'}"${pencil ? ' aria-hidden="true"' : ''}>
@@ -62,7 +62,7 @@ function hero(p) {
 <a class="brand" href="#top">${esc(p.name)}</a>
 <div class="nav-links"><a href="#work">Work</a><a href="#startups">Startups</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div>
 </nav>
-<div class="lab" style="--n:${letters}">
+<div class="lab" data-letters="${letters}">
 ${scene(p, true)}${scene(p, false)}
 <div class="lab-text">
 <p>${esc(p.intro)}</p>

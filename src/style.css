@@ -56,7 +56,7 @@ section h2{font-size:clamp(32px,4vw,40px);line-height:1.15;margin-bottom:28px}
 @property --v{syntax:"<number>";inherits:true;initial-value:44}
 .top{--navy:#15295a;background:linear-gradient(#e3e9f1,#f3f6fa);color:var(--navy)}
 .top .nav{border-color:rgba(21,41,90,.16)}
-.lab{--p:calc(28px + (100% - 56px)*var(--v)/100);position:relative;container-type:inline-size;height:min(790px,max(640px,100svh - 100px))}
+.lab{--n:22;--p:calc(28px + (100% - 56px)*var(--v)/100);position:relative;container-type:inline-size;height:min(790px,max(640px,100svh - 100px))}
 .layer{position:absolute;inset:0;overflow:hidden;margin-inline:-100vw;padding-inline:100vw}
 .done{clip-path:inset(0 0 0 calc(100vw + 28px + (100% - 200vw - 56px)*var(--v)/100))}
 .sketch{clip-path:inset(0 calc(100% - 100vw - 28px - (100% - 200vw - 56px)*var(--v)/100) 0 0)}
@@ -69,7 +69,7 @@ section h2{font-size:clamp(32px,4vw,40px);line-height:1.15;margin-bottom:28px}
 .me img{width:100%;height:100%;object-fit:cover;object-position:top}
 /* A pencil drawing made from the picture itself, so any picture works. */
 .pencil::after{content:"";position:absolute;inset:0;background:#24407c;mix-blend-mode:screen}
-.pencil{isolation:isolate;background:#fff}
+.pencil{isolation:isolate;background:#fff}.pencil:not(.cut-out){visibility:hidden}
 .pencil>div{position:relative;isolation:isolate;filter:brightness(.72) contrast(2.5);background:#fff}
 .me.pencil>div{height:100%}
 .pencil img{filter:grayscale(1)}

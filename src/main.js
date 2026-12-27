@@ -7,7 +7,19 @@ const app = document.getElementById('app');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let watcher;
 
+// The site's security policy blocks style attributes, so these are set from here.
+function dress() {
+  app.querySelectorAll('.lab').forEach((el) => el.style.setProperty('--n', el.dataset.letters));
+  app.querySelectorAll('.pencil').forEach((el) => {
+    const picture = `url("${el.dataset.mask}")`;
+    el.style.setProperty('-webkit-mask-image', picture);
+    el.style.setProperty('mask-image', picture);
+    el.classList.add('cut-out');
+  });
+}
+
 function reveal() {
+  dress();
   watcher?.disconnect();
   const items = app.querySelectorAll('[data-anim]:not(.go)');
   if (!('IntersectionObserver' in window)) return items.forEach((el) => el.classList.add('go'));
@@ -61,6 +73,7 @@ if (location.search === '?preview' && localStorage.getItem('preview')) {
   document.title = `Preview | ${document.title}`;
   reveal();
 } else if (import.meta.env.PROD) {
+  dress();
   // Hold the page for a moment so visitors don't see old content swap to new.
   root.classList.add('waiting');
   const show = () => root.classList.remove('waiting');
