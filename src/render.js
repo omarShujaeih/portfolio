@@ -176,7 +176,7 @@ ${visual}
 const stats = (items) => (list(items).length ? `<section class="wrap" aria-label="In numbers"><dl class="stats">${each(items, (n) => `<div data-anim="rise"><dt>${esc(n.value)}</dt><dd>${esc(n.text)}</dd></div>`)}</dl></section>` : '');
 
 const journey = (items) => (list(items).length ? `<section class="wrap journey" id="journey">
-<h2 data-anim="rise">The thread so far</h2>
+<h2 data-anim="rise">The journey so far</h2>
 <div class="thread" data-anim="draw" aria-hidden="true"></div>
 <ol class="grid">${each(items, (y) => `<li data-anim="rise"><b>${esc(y.year)}</b>${esc(y.text)}</li>`)}</ol>
 </section>` : '');
