@@ -72,13 +72,14 @@ const software = () => `<div class="build" data-ui>
 <svg class="pointer" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg>
 </div></div>`;
 
-function hero(p) {
+function hero(p, startups) {
+  const only = list(startups).length === 1 && startups[0].name;
   const cv = safeUrl(p.cv);
   const person = safeUrl(p.cutout);
   return `<header class="top"><div class="wrap">
 <nav class="nav" aria-label="Main">
 <a class="brand" href="#top">${esc(p.name)}</a>
-<div class="nav-links"><a href="#work">Work</a><a href="#startups">Startups</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div>
+<div class="nav-links"><a href="#work">Work</a>${only ? `<a href="#startups">${esc(only)}</a>` : '<a href="#startups">Startups</a>'}<a href="#journey">Journey</a><a href="#contact">Contact</a></div>
 </nav>
 <div class="open">
 <h1>${esc(p.headline1)}<br>${esc(p.headline2)} ${esc(p.headlineAccent)}</h1>
@@ -133,8 +134,8 @@ ${screens.length ? `<div class="row">${each(s.links, (l, n) => link(l, n ? 'btn 
   }).join('');
 
   return `<section id="startups"><div class="wrap">
-<h2 data-anim="rise">Startups I co-founded</h2>
-<p class="sub">Open one to see the story.</p>
+<h2 data-anim="rise">${all.length > 1 ? 'Startups' : 'The startup'} I co-founded</h2>
+<p class="sub">Open ${all.length > 1 ? 'one' : 'it'} to see the story.</p>
 <div class="grid startups">${cards}</div>
 </div>${panels}</section>`;
 }
@@ -217,7 +218,7 @@ export function renderPage(c) {
   const profile = c.profile || {};
   const w = work(c.projects);
   return `<div class="page g-${word(site.ground, 'ink')}" id="top">
-<div class="light">${hero(profile)}</div>
+<div class="light">${hero(profile, c.startups)}</div>
 <main>
 <div class="light">${roles(c.roles)}${startups(c.startups)}</div>
 ${w.top}

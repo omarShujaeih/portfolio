@@ -13,7 +13,7 @@
     "headline1": "From idea",
     "headline2": "to",
     "headlineAccent": "product.",
-    "intro": "I take ideas from the first sketch to websites, phone apps and systems people use. Co-founder of Selecto and Melviro.",
+    "intro": "I take ideas from the first sketch to websites, phone apps and systems people use. Co-founder of Selecto.",
     "email": "omarshujaeih@gmail.com",
     "phone": "+970 594 505 012",
     "whatsapp": "https://wa.me/970594505012",
@@ -25,26 +25,9 @@
   "roles": [
     { "when": "2025 – 2026", "role": "President", "org": "CS, Cybersecurity & AI Club, Birzeit" },
     { "when": "2025 – now", "role": "Co-founder & Tech Lead", "org": "Selecto" },
-    { "when": "2026 – now", "role": "Co-founder", "org": "Melviro" },
     { "when": "2026", "role": "Judge", "org": "World Robot Olympiad, Palestine" }
   ],
   "startups": [
-    {
-      "name": "Melviro",
-      "logo": "/img/melviro-logo.webp",
-      "logoIsName": false,
-      "theme": "night",
-      "summary": "A software startup building websites, phone apps, accounting systems and online stores.",
-      "kicker": "Software startup · Co-founder",
-      "heading": "Ideas turned into digital products.",
-      "text": "Melviro builds websites, phone apps, accounting and management systems, and online stores for businesses.",
-      "tags": ["Websites", "Phone apps", "Accounting systems", "Online stores"],
-      "facts": [],
-      "desktop": "/img/melviro-desktop.webp",
-      "phone": "/img/melviro-phone.webp",
-      "screens": [],
-      "links": [{ "label": "melvirotech.com", "url": "https://melvirotech.com/" }]
-    },
     {
       "name": "Selecto",
       "logo": "/img/selecto-green.svg",
@@ -91,7 +74,7 @@
   "journey": [
     { "year": "2024", "text": "PR and partnerships at the CS club, bringing in tech sponsors." },
     { "year": "2025", "text": "Club president. Selecto starts." },
-    { "year": "2026", "text": "Melviro. Judge at WRO Palestine. Odoo training at Krioza." }
+    { "year": "2026", "text": "Judge at WRO Palestine. Odoo training at Krioza." }
   ],
   "study": {
     "name": "Web-Based Car Rental System",
